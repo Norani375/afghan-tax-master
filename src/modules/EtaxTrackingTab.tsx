@@ -60,7 +60,10 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<string>('all');
   const [openHistory, setOpenHistory] = useState<string | null>(null);
-  const [settings, setSettings] = useState({ base_url: '', taxpayer_id: '', enabled: false, notes: '' });
+  const [settings, setSettings] = useState({
+    base_url: '', taxpayer_id: '', enabled: false, notes: '',
+    auto_sync: false, sync_interval_minutes: 60, last_auto_sync_at: null as string | null,
+  });
   const [savingSettings, setSavingSettings] = useState(false);
   const [draft, setDraft] = useState<Record<string, { status: string; ref_no: string; clearance_no: string; cleared_at: string; message: string }>>({});
 
@@ -74,13 +77,18 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
           .select('id, declaration_no, declaration_type, customs_office, declaration_date, importer_tin, total_tax, payment_status, etax_ref_no, etax_status, etax_submitted_at, etax_clearance_no, etax_cleared_at, etax_last_message, etax_synced_at')
           .order('declaration_date', { ascending: false }).limit(500),
         supabase.from('etax_events').select('*').order('created_at', { ascending: false }).limit(500),
-        supabase.from('etax_settings').select('base_url, taxpayer_id, enabled, notes').maybeSingle(),
+        supabase.from('etax_settings')
+          .select('base_url, taxpayer_id, enabled, notes, auto_sync, sync_interval_minutes, last_auto_sync_at')
+          .maybeSingle(),
       ]);
       if (d.data) setItems(d.data as any);
       if (e.data) setEvents(e.data as any);
       if (s.data) setSettings({
-        base_url: s.data.base_url || '', taxpayer_id: s.data.taxpayer_id || '',
-        enabled: !!s.data.enabled, notes: s.data.notes || '',
+        base_url: (s.data as any).base_url || '', taxpayer_id: (s.data as any).taxpayer_id || '',
+        enabled: !!(s.data as any).enabled, notes: (s.data as any).notes || '',
+        auto_sync: !!(s.data as any).auto_sync,
+        sync_interval_minutes: Number((s.data as any).sync_interval_minutes) || 60,
+        last_auto_sync_at: (s.data as any).last_auto_sync_at || null,
       });
     } finally { setLoading(false); }
   };
@@ -98,7 +106,9 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
         taxpayer_id: settings.taxpayer_id.trim() || null,
         enabled: settings.enabled,
         notes: settings.notes.trim() || null,
-      }, { onConflict: 'user_id' });
+        auto_sync: settings.auto_sync,
+        sync_interval_minutes: settings.sync_interval_minutes,
+      } as any, { onConflict: 'user_id' });
       if (error) { flash('خطا در ذخیره تنظیمات'); return; }
       flash('تنظیمات اتصال ذخیره شد');
       onLog?.('تنظیمات E-Tax', settings.enabled ? 'اتصال آنلاین فعال' : 'اتصال آنلاین غیرفعال');
@@ -263,6 +273,29 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
               onChange={e => setSettings(s => ({ ...s, enabled: e.target.checked }))} />
             <span className="label-text text-sm">اتصال آنلاین فعال باشد (فقط پس از دریافت دسترسی رسمی)</span>
           </label>
+          <div className="rounded-xl border border-base-300 bg-base-100 p-3 space-y-2">
+            <label className="label cursor-pointer justify-start gap-3">
+              <input type="checkbox" className="toggle toggle-secondary toggle-sm" checked={settings.auto_sync}
+                onChange={e => setSettings(s => ({ ...s, auto_sync: e.target.checked }))} />
+              <span className="label-text text-sm font-semibold">همگام‌سازی خودکار وضعیت اظهارنامه‌ها</span>
+            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs opacity-70">فاصله بررسی:</span>
+              <select className="select select-bordered select-xs"
+                value={settings.sync_interval_minutes}
+                onChange={e => setSettings(s => ({ ...s, sync_interval_minutes: Number(e.target.value) }))}>
+                <option value={60}>هر ۱ ساعت</option>
+                <option value={180}>هر ۳ ساعت</option>
+                <option value={360}>هر ۶ ساعت</option>
+                <option value={720}>هر ۱۲ ساعت</option>
+                <option value={1440}>روزی یک بار</option>
+              </select>
+              <span className="text-xs opacity-60">آخرین اجرای خودکار: {dt(settings.last_auto_sync_at)}</span>
+            </div>
+            <div className="text-[11px] opacity-60">
+              سیستم در بازه انتخاب‌شده وضعیت اظهارنامه‌های در جریان را از سرویس وزارت مالیه می‌گیرد و هر تغییر را در تاریخچه ثبت می‌کند.
+            </div>
+          </div>
           <div className="text-xs opacity-60">
             کلید دسترسی سرویس به صورت محرمانه در سرور ذخیره می‌شود و در این صفحه نمایش داده نمی‌شود.
           </div>

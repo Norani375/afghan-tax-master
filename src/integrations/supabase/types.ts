@@ -507,31 +507,40 @@ export type Database = {
       }
       etax_settings: {
         Row: {
+          auto_sync: boolean
           base_url: string | null
           created_at: string
           enabled: boolean
           id: string
+          last_auto_sync_at: string | null
           notes: string | null
+          sync_interval_minutes: number
           taxpayer_id: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          auto_sync?: boolean
           base_url?: string | null
           created_at?: string
           enabled?: boolean
           id?: string
+          last_auto_sync_at?: string | null
           notes?: string | null
+          sync_interval_minutes?: number
           taxpayer_id?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          auto_sync?: boolean
           base_url?: string | null
           created_at?: string
           enabled?: boolean
           id?: string
+          last_auto_sync_at?: string | null
           notes?: string | null
+          sync_interval_minutes?: number
           taxpayer_id?: string | null
           updated_at?: string
           user_id?: string
@@ -875,6 +884,24 @@ export type Database = {
           snapshot?: Json | null
           user_id?: string
           year?: number
+        }
+        Relationships: []
+      }
+      system_job_tokens: {
+        Row: {
+          created_at: string
+          name: string
+          token: string
+        }
+        Insert: {
+          created_at?: string
+          name: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          name?: string
+          token?: string
         }
         Relationships: []
       }
