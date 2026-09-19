@@ -887,6 +887,24 @@ export type Database = {
         }
         Relationships: []
       }
+      system_job_tokens: {
+        Row: {
+          created_at: string
+          name: string
+          token: string
+        }
+        Insert: {
+          created_at?: string
+          name: string
+          token?: string
+        }
+        Update: {
+          created_at?: string
+          name?: string
+          token?: string
+        }
+        Relationships: []
+      }
       tax_brackets: {
         Row: {
           active: boolean
