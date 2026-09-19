@@ -263,6 +263,29 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
               onChange={e => setSettings(s => ({ ...s, enabled: e.target.checked }))} />
             <span className="label-text text-sm">اتصال آنلاین فعال باشد (فقط پس از دریافت دسترسی رسمی)</span>
           </label>
+          <div className="rounded-xl border border-base-300 bg-base-100 p-3 space-y-2">
+            <label className="label cursor-pointer justify-start gap-3">
+              <input type="checkbox" className="toggle toggle-secondary toggle-sm" checked={settings.auto_sync}
+                onChange={e => setSettings(s => ({ ...s, auto_sync: e.target.checked }))} />
+              <span className="label-text text-sm font-semibold">همگام‌سازی خودکار وضعیت اظهارنامه‌ها</span>
+            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs opacity-70">فاصله بررسی:</span>
+              <select className="select select-bordered select-xs"
+                value={settings.sync_interval_minutes}
+                onChange={e => setSettings(s => ({ ...s, sync_interval_minutes: Number(e.target.value) }))}>
+                <option value={60}>هر ۱ ساعت</option>
+                <option value={180}>هر ۳ ساعت</option>
+                <option value={360}>هر ۶ ساعت</option>
+                <option value={720}>هر ۱۲ ساعت</option>
+                <option value={1440}>روزی یک بار</option>
+              </select>
+              <span className="text-xs opacity-60">آخرین اجرای خودکار: {dt(settings.last_auto_sync_at)}</span>
+            </div>
+            <div className="text-[11px] opacity-60">
+              سیستم در بازه انتخاب‌شده وضعیت اظهارنامه‌های در جریان را از سرویس وزارت مالیه می‌گیرد و هر تغییر را در تاریخچه ثبت می‌کند.
+            </div>
+          </div>
           <div className="text-xs opacity-60">
             کلید دسترسی سرویس به صورت محرمانه در سرور ذخیره می‌شود و در این صفحه نمایش داده نمی‌شود.
           </div>
