@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import TransactionsTab from './modules/TransactionsTab';
 import CustomsDeclarationsTab from './modules/CustomsDeclarationsTab';
+import EtaxTrackingTab from './modules/EtaxTrackingTab';
 
 async function runSQL(sql: string, params: any[] = []): Promise<any> {
   try {
@@ -586,6 +587,7 @@ const App: React.FC = () => {
     { icon: <FileText size={16} />, label: 'گزارش' },
     { icon: <PieChart size={16} />, label: 'گزارش ربع‌وار' },
     { icon: <ScrollText size={16} />, label: 'لاگ' },
+    { icon: <ShieldCheck size={16} />, label: 'رهگیری E-Tax' },
   ];
 
   return (
@@ -699,6 +701,7 @@ const App: React.FC = () => {
           {tab === 7 && <ReportTab company={company} calc={calc} employees={employees} incomes={mergedIncomes} deductions={deductions} />}
           {tab === 8 && <QuarterlyReportTab company={company} incomes={mergedIncomes} deductions={deductions} employees={employees} />}
           {tab === 9 && <LogTab logs={logs} onClear={() => { setLogs([]); window.tasklet.sqlExec(`DELETE FROM tax_logs`); }} />}
+          {tab === 10 && <EtaxTrackingTab onLog={(a, d) => addLog('رهگیری E-Tax', a, d)} onFlash={flash} />}
         </div>
 
         {/* Footer */}
