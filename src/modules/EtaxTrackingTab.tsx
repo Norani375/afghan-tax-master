@@ -60,7 +60,10 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<string>('all');
   const [openHistory, setOpenHistory] = useState<string | null>(null);
-  const [settings, setSettings] = useState({ base_url: '', taxpayer_id: '', enabled: false, notes: '' });
+  const [settings, setSettings] = useState({
+    base_url: '', taxpayer_id: '', enabled: false, notes: '',
+    auto_sync: false, sync_interval_minutes: 60, last_auto_sync_at: null as string | null,
+  });
   const [savingSettings, setSavingSettings] = useState(false);
   const [draft, setDraft] = useState<Record<string, { status: string; ref_no: string; clearance_no: string; cleared_at: string; message: string }>>({});
 
@@ -74,7 +77,9 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
           .select('id, declaration_no, declaration_type, customs_office, declaration_date, importer_tin, total_tax, payment_status, etax_ref_no, etax_status, etax_submitted_at, etax_clearance_no, etax_cleared_at, etax_last_message, etax_synced_at')
           .order('declaration_date', { ascending: false }).limit(500),
         supabase.from('etax_events').select('*').order('created_at', { ascending: false }).limit(500),
-        supabase.from('etax_settings').select('base_url, taxpayer_id, enabled, notes').maybeSingle(),
+        supabase.from('etax_settings')
+          .select('base_url, taxpayer_id, enabled, notes, auto_sync, sync_interval_minutes, last_auto_sync_at')
+          .maybeSingle(),
       ]);
       if (d.data) setItems(d.data as any);
       if (e.data) setEvents(e.data as any);
