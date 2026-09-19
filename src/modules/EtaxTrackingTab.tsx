@@ -84,8 +84,11 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
       if (d.data) setItems(d.data as any);
       if (e.data) setEvents(e.data as any);
       if (s.data) setSettings({
-        base_url: s.data.base_url || '', taxpayer_id: s.data.taxpayer_id || '',
-        enabled: !!s.data.enabled, notes: s.data.notes || '',
+        base_url: (s.data as any).base_url || '', taxpayer_id: (s.data as any).taxpayer_id || '',
+        enabled: !!(s.data as any).enabled, notes: (s.data as any).notes || '',
+        auto_sync: !!(s.data as any).auto_sync,
+        sync_interval_minutes: Number((s.data as any).sync_interval_minutes) || 60,
+        last_auto_sync_at: (s.data as any).last_auto_sync_at || null,
       });
     } finally { setLoading(false); }
   };
@@ -103,7 +106,9 @@ const EtaxTrackingTab: React.FC<Props> = ({ onFlash, onLog }) => {
         taxpayer_id: settings.taxpayer_id.trim() || null,
         enabled: settings.enabled,
         notes: settings.notes.trim() || null,
-      }, { onConflict: 'user_id' });
+        auto_sync: settings.auto_sync,
+        sync_interval_minutes: settings.sync_interval_minutes,
+      } as any, { onConflict: 'user_id' });
       if (error) { flash('خطا در ذخیره تنظیمات'); return; }
       flash('تنظیمات اتصال ذخیره شد');
       onLog?.('تنظیمات E-Tax', settings.enabled ? 'اتصال آنلاین فعال' : 'اتصال آنلاین غیرفعال');
