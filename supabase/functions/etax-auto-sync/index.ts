@@ -13,16 +13,21 @@ const OPEN_STATUSES = ['submitted', 'under_review', 'approved'];
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
-  const cronSecret = Deno.env.get('ETAX_CRON_SECRET');
-  const provided = req.headers.get('x-cron-secret');
-  if (!cronSecret || provided !== cronSecret) {
-    return json({ error: 'Unauthorized' }, 401);
-  }
-
   const admin = createClient(
     Deno.env.get('SUPABASE_URL')!,
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
   );
+
+  // فقط زمان‌بند داخلی مجاز به اجرا است
+  const provided = req.headers.get('x-cron-secret') || '';
+  const { data: tokenRow } = await admin
+    .from('system_job_tokens')
+    .select('token')
+    .eq('name', 'etax_auto_sync')
+    .maybeSingle();
+  if (!tokenRow?.token || provided !== tokenRow.token) {
+    return json({ error: 'Unauthorized' }, 401);
+  }
 
   const apiKey = Deno.env.get('ETAX_API_KEY');
   const nowIso = new Date().toISOString();
