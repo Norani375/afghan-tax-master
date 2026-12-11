@@ -25,6 +25,7 @@ export type Database = {
           record_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           changed_at?: string
@@ -59,6 +60,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           company_id?: string | null
@@ -106,6 +108,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -151,6 +154,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           branch_id?: string | null
@@ -206,6 +210,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -238,6 +243,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           company_id?: string | null
@@ -314,6 +320,7 @@ export type Database = {
           vat_rate: number | null
           vehicle_vin: string | null
         }
+        ComputedFields: never
         Insert: {
           bill_of_lading_no?: string | null
           broker_name?: string | null
@@ -422,6 +429,7 @@ export type Database = {
           start_date: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           branch_id?: string | null
           company_id: string
@@ -473,6 +481,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           declaration_id: string
@@ -519,6 +528,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_sync?: boolean
           base_url?: string | null
@@ -557,6 +567,7 @@ export type Database = {
           source: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency_code: string
@@ -586,6 +597,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -618,6 +630,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           branch_id?: string | null
@@ -680,6 +693,7 @@ export type Database = {
           updated_at: string
           vat_applicable: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_fa: string
@@ -717,6 +731,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           amount: number
           branch_id?: string | null
@@ -768,6 +783,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_name?: string | null
           created_at?: string
@@ -800,6 +816,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           branch_id?: string | null
           company_id: string
@@ -855,6 +872,7 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           company_name: string
@@ -893,6 +911,7 @@ export type Database = {
           name: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name: string
@@ -918,6 +937,7 @@ export type Database = {
           rate: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           bracket_type: string
@@ -964,6 +984,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           branch_id?: string | null
@@ -1026,6 +1047,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
